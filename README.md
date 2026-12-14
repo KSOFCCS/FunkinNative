@@ -1,141 +1,229 @@
-# Funkin' Native
+<h1 align="center">Funkin' Native</h1>
 
-A native **PlayStation 4** port of **Friday Night Funkin' 0.8.7**, built from the official source code with
-Haxe, HaxeFlixel, OpenFL and Lime (with a new Orbis backend) and the OpenOrbis toolchain.
+<p align="center">
+  A native PlayStation 4 port of <a href="https://github.com/FunkinCrew/Funkin">Friday Night Funkin'</a> 0.8.7,
+  built from the official source code with Haxe, HaxeFlixel, OpenFL and Lime.
+</p>
 
-By **KSOFCC** from **Roberix Studios**.
+<p align="center">
+  <img alt="Platform" src="https://img.shields.io/badge/platform-PS4%20(homebrew)-003791">
+  <img alt="Game" src="https://img.shields.io/badge/FNF-0.8.7-a64ac9">
+  <img alt="Status" src="https://img.shields.io/badge/status-playable-2ea44f">
+  <img alt="Version" src="https://img.shields.io/badge/version-1.0.0-0a84c1">
+</p>
 
-> **Fan project.** Funkin' Native is not affiliated with, endorsed by or sponsored by The Funkin' Crew Inc. or
-> Sony Interactive Entertainment. "Friday Night Funkin'" and its logo are trademarks of The Funkin' Crew Inc.
-> The game's art, music and videos are **not** in this repository or in the release: you build them from your own
-> copy of the official assets. The package icon comes from the official mobile release and belongs to
-> The Funkin' Crew Inc.
+<p align="center">By <b>KSOFCC</b> from <b>Roberix Studios</b></p>
+
+> [!IMPORTANT]
+> This project does **not** include the game's art, music or videos. You build them from your own copy of the
+> official 0.8.7 assets with the data kit. Running it requires a PS4 that can run homebrew.
+
+> [!NOTE]
+> Fan project. Not affiliated with, endorsed by or sponsored by The Funkin' Crew Inc. or Sony Interactive
+> Entertainment. The package icon comes from the official mobile release and belongs to The Funkin' Crew Inc.
+
+---
+
+## Table of contents
+- [What this is](#what-this-is)
+- [Features](#features)
+- [Requirements](#requirements)
+- [Installation](#installation)
+- [Controls](#controls)
+- [Options](#options)
+- [Mods](#mods)
+- [Files on the console](#files-on-the-console)
+- [Troubleshooting](#troubleshooting)
+- [Building from source](#building-from-source)
+- [How it works](#how-it-works)
+- [Credits](#credits)
+- [License](#license)
+
+## What this is
+
+Friday Night Funkin' is written in Haxe and runs on HaxeFlixel, OpenFL and Lime. Lime has no PlayStation 4
+backend, so this port adds one: window, input, audio, video and file access are written against the PS4's own
+libraries, the game renders through an OpenGL ES layer on top of the PS4's GNM graphics API, and everything is
+built with the [OpenOrbis](https://github.com/OpenOrbis/OpenOrbis-PS4-Toolchain) toolchain. The game code is the
+official 0.8.7 source with a small set of changes for the console.
 
 ## Features
 
-- Every week of 0.8.7, Weekend 1, Erect and Nightmare difficulties, Pico mixes, Freeplay, saves
-- Cutscene videos through the PS4 video player, with an FFmpeg software player for other formats
-- GPU rendering on GNM with precompiled shaders
-- V-Slice mods (api 0.8.x) from `/data/FridayNative/mods`, with mod icons, fonts and videos
-- **Options → Preferences**: master volume, performance panel (off, FPS only, full), USB keyboard and mouse
-- **Options → Mods**: turn mods on and off, change the load order, apply and restart
-- USB keyboard and mouse support
+### Gameplay
+- Every week of 0.8.7, Weekend 1, Erect and Nightmare difficulties, Pico mixes, Freeplay and saves
+- DualShock 4 support, plus optional USB keyboard and mouse
+- Settings, saves and logs live in `/data/FridayNative`, so they survive reinstalling the PKG
 
-## Install (players)
+### Graphics and video
+- GPU rendering on GNM through [PS4GL_GNM](https://github.com/markabrazuk336-maker/PS4GL_GNM)
+- Precompiled shaders: the console has no shader compiler, so every shader ships ready to use
+- Cutscenes through the PS4 video player, with a built-in FFmpeg player for the MP4, MKV and WebM files it
+  can't play
 
-1. Download `FunkinNative-<version>.pkg`.
-2. Follow `README.md` inside the data kit to build `/data/FridayNative` from the official assets
-   ([FunkinCrew/funkin.assets](https://github.com/FunkinCrew/funkin.assets)) and copy it to the console over FTP.
-3. Install the PKG on a jailbroken PS4.
+### Mods
+- V-Slice mods made for 0.8.x, including mod fonts and mod videos, with no conversion needed
+- A Mods page in the game's own Options menu: turn mods on and off and change their load order
+- Safe mode: hold **L1 + R1** while the game starts to turn every mod off
 
-Check the files with `SHA256SUMS.txt` from the same release.
+## Requirements
+
+- A PS4 or PS4 Pro on a firmware that can run homebrew (for example with GoldHEN)
+- A way to copy files to the console (FTP is easiest)
+- A Windows PC with PowerShell 5.1 or newer, to run the data kit
+- **Your own copy** of the Friday Night Funkin' 0.8.7 assets
+  ([FunkinCrew/funkin.assets](https://github.com/FunkinCrew/funkin.assets))
+
+## Installation
+
+1. Download `FunkinNative-<version>.pkg` and `FunkinNative-<version>-datakit.zip` from [Releases](../../releases).
+   Check them with `SHA256SUMS.txt` from the same release.
+2. Unzip the data kit and follow its `README.md` to build the `FridayNative` folder from the official assets.
+3. Copy the **contents** of that folder to `/data/FridayNative` on the console over FTP.
+4. Install the PKG with your homebrew package installer and start the game.
+
+If the assets are missing or incomplete, the game shows a screen that lists the files it could not find.
 
 ## Controls
 
 | Button | Action |
-|---|---|
+| --- | --- |
 | D-pad / left stick | Notes and menus |
 | Cross | Accept |
 | Circle | Back |
 | Options | Pause |
-| L1 + R1 (hold while the game starts) | Safe mode: turns off every mod |
+| Triangle / Square | Move a mod up / down in **Options → Mods** |
+| L1 + R1 (hold while the game starts) | Safe mode: turn every mod off |
 
-In Options → Mods, Triangle / Square move the selected mod up or down in the load order.
+## Options
+
+The console settings sit in the game's own **Options** menu, next to the original ones.
+
+| Page | What's in it |
+| --- | --- |
+| **Preferences** | Master Volume, Performance Panel (Off / FPS Only / Full), USB Keyboard, USB Mouse |
+| **Mods** | Every mod in the mods folder with its description, Turn All Off, Apply and Restart |
+
+USB keyboard and mouse changes apply after a restart.
 
 ## Mods
 
-Put V-Slice mods made for 0.8.x in `/data/FridayNative/mods/<mod folder>`. New mods start turned off: turn them
-on in **Options → Mods** and choose **Apply and Restart**. Mod videos play as they are, no conversion needed. If a
-mod stops the game from starting, hold **L1 + R1** while the game starts to turn every mod off. Psych Engine and Codename
-Engine mods are not supported.
+1. Copy each mod folder (the one with `_polymod_meta.json`) into `/data/FridayNative/mods/`.
+2. Open **Options → Mods**. New mods start turned off: turn on the ones you want and set their order with
+   Triangle / Square. Mods lower in the list override the ones above them.
+3. Choose **Apply and Restart**.
 
-## Bug reports
+> [!NOTE]
+> Only V-Slice mods for 0.8.x (`"api_version": "0.8.x"`) work. Mods made for older versions show greyed out.
+> Psych Engine and Codename Engine mods are not supported.
 
-Open an [issue](../../issues) with your firmware version, the steps, and `lime.log`, `game_log.txt` and
-`crash.log` from `/data/FridayNative`.
+> [!TIP]
+> Mods with very large sprite sheets load slowly. Turn on one big mod at a time.
 
-## Building from source (developers)
+## Files on the console
 
-### Requirements
+Everything lives in `/data/FridayNative/`:
 
-- Windows 10/11 with PowerShell 5.1 or later
-- [OpenOrbis PS4 Toolchain](https://github.com/OpenOrbis/OpenOrbis-PS4-Toolchain) at `S:\OpenOrbis\PS4Toolchain`
+| Path | What it is |
+| --- | --- |
+| `assets/` | The game data built by the data kit |
+| `mods/` | Your mods |
+| `native_mods.txt` | Mod order and which mods are off (written by **Options → Mods**) |
+| `native_settings.txt` | Performance panel and volume |
+| `input_config.txt` | USB keyboard and mouse on/off |
+| `gpu_config.txt` | GPU memory pool and video player settings (created by the game if missing) |
+| `shader_cache.bin` | Extra shaders that come with the data kit |
+| `lime.log`, `game_log.txt`, `crash.log` | Logs of the last run (attach these to bug reports) |
+
+### gpu_config.txt
+
+| Key | Effect |
+| --- | --- |
+| `gnm_video_pool = 2048M` | GPU memory pool. Big mods need 2048M |
+| `video_decoder = auto` | `auto`, `avplayer` (PS4 video player only) or `software` (FFmpeg only) |
+
+## Troubleshooting
+
+- **"Game assets not found":** the *contents* of the data kit output go in `/data/FridayNative`, so the path is
+  `/data/FridayNative/assets/...`, not `/data/FridayNative/FridayNative/...`.
+- **The game won't start after turning on a mod:** hold **L1 + R1** while it starts, then turn mods back on one
+  by one in **Options → Mods**.
+- **White or missing sprites in big mods:** `gpu_config.txt` needs `gnm_video_pool = 2048M`. Delete the file and
+  the game writes it again with that value.
+- **A cutscene has sound but no picture:** set `video_decoder = software` in `gpu_config.txt`. 10-bit videos are
+  not supported; nearly every mod uses 8-bit.
+- **Crashes:** open an [issue](../../issues) with your firmware version, what you did, and `lime.log`,
+  `game_log.txt` and `crash.log`.
+
+## Building from source
+
+> [!NOTE]
+> Windows 10/11 with PowerShell 5.1 or newer. The scripts expect the project at `S:\KSOFCC\FridayNative` and
+> OpenOrbis at `S:\OpenOrbis\PS4Toolchain`; change `$Root` and `$OO` at the top of the scripts for another layout.
+
+You need:
+- [OpenOrbis PS4 Toolchain](https://github.com/OpenOrbis/OpenOrbis-PS4-Toolchain)
 - Haxe 4 and Git
-- [MSYS2](https://www.msys2.org) (only to build FFmpeg)
-
-The scripts expect the project at `S:\KSOFCC\FridayNative`. For another layout, change `$Root` and `$OO` at the
-top of the scripts.
-
-### 1. Get the source
+- [MSYS2](https://www.msys2.org), only to build FFmpeg. In the **MSYS2 MSYS** shell, run once:
+  `pacman -S --needed make nasm curl tar xz diffutils gcc`
 
 ```powershell
-git clone <this repository> S:\KSOFCC\FridayNative
+# 1. Get the source. apply_overlay downloads the libraries and puts this port's changes on top
+git clone https://github.com/KSOFCCS/FunkinNative.git S:\KSOFCC\FridayNative
 Set-Location S:\KSOFCC\FridayNative
 powershell -NoProfile -ExecutionPolicy Bypass -File .\scripts\setup\apply_overlay.ps1
-```
 
-`apply_overlay.ps1` downloads the libraries in `third_party` at the versions this port uses and puts the port's
-changes (the Orbis backend among them) from `overlay\` on top.
-
-### 2. One-time setup
-
-Patch the game and the libraries:
-
-```powershell
+# 2. One-time setup (add -Msys <folder of msys64> to build_ffmpeg if MSYS2 is not in C:\msys64)
 powershell -NoProfile -ExecutionPolicy Bypass -File .\scripts\setup\patch_funkin_orbis.ps1
 powershell -NoProfile -ExecutionPolicy Bypass -File .\scripts\setup\patch_funkin_modlist.ps1
-```
-
-Build FFmpeg for the software video player. First, in the **MSYS2 MSYS** shell:
-
-```bash
-pacman -S --needed make nasm curl tar xz diffutils gcc
-```
-
-Then in PowerShell:
-
-```powershell
 powershell -NoProfile -ExecutionPolicy Bypass -File .\scripts\build_ffmpeg.ps1
 powershell -NoProfile -ExecutionPolicy Bypass -File .\scripts\patch_ffmpeg_video.ps1
-```
 
-If MSYS2 is not in `C:\msys64`, add `-Msys <folder of msys64>` to `build_ffmpeg.ps1`. Use `-NoAsm` only if
-the normal build fails.
-
-### 3. Build the game
-
-```powershell
+# 3. Build the game
 powershell -NoProfile -ExecutionPolicy Bypass -File .\scripts\build_lime_native.ps1 -Gnm
 powershell -NoProfile -ExecutionPolicy Bypass -File .\scripts\build_funkin.ps1 -Release -Gnm
 ```
 
-Run `build_lime_native.ps1` again after any change in the Lime backend; `build_funkin.ps1` stops and asks for it
-when `liblime.a` is out of date. The PKG goes to `build\pkg_funkin`.
+The PKG goes to `build\`. No Sony SDK or devkit files are needed or included.
 
-### 4. Game data
+### Repository layout
 
-```powershell
-powershell -NoProfile -ExecutionPolicy Bypass -File .\scripts\stage_assets.ps1
-powershell -NoProfile -ExecutionPolicy Bypass -File .\scripts\convert_videos.ps1
-```
+| Path | What it is |
+| --- | --- |
+| `overlay/` | This port's changes to Lime (the Orbis backend), hxcpp, OpenFL and the game |
+| `ps4/haxe/` | Console-side Haxe code: settings, mods, performance panel, logs, missing-assets screen |
+| `ps4/haxe_override/` | Small library overrides used only by this port |
+| `scripts/` | Build, setup and data scripts |
+| `gnm/` | GNM renderer glue |
+| `shaders/` | Shader overrides and sources for the precompiled cache |
+| `assets/sce_sys/` | PKG metadata and icon |
+| `third_party/` | Submodules: the game, Lime, OpenFL, hxcpp, PS4GL_GNM and others |
 
-`convert_videos.ps1` is optional: it makes `.ps4.mp4` copies that the hardware video player decodes. Without it,
-the software player plays the original videos. Copy the result to `/data/FridayNative` on the console over FTP.
+## How it works
 
-No Sony SDK or devkit files are needed or included. Do not commit them, the game assets, `tools\ffmpeg` or
-anything from `build\`.
+- **Lime backend:** a new Orbis backend for Lime handles the window, the DualShock 4, USB keyboard and mouse,
+  file paths and the main loop. Audio goes through a small OpenAL-compatible mixer on `sceAudioOut`.
+- **Graphics:** OpenFL draws with OpenGL ES, and PS4GL_GNM turns that into GNM commands. Very large textures are
+  stored at half size when video memory runs low.
+- **Shaders:** the PS4 can't compile GLSL at runtime, so the game's shaders are compiled on a PC into a cache
+  that ships in the PKG; the data kit adds a few more.
+- **Video:** cutscenes play through the PS4's AvPlayer when the file suits it, and through a software FFmpeg
+  player otherwise.
+- **Haxe:** hxcpp gets an Orbis toolchain, and the game runs from its official source with a few changes for the
+  console (mod list, options pages, logging).
 
 ## Credits
 
 - **Friday Night Funkin'** by The Funkin' Crew Inc. (ninjamuffin99, PhantomArcade, Kawai Sprite, evilsk8r and
   everyone credited in the game)
 - **HaxeFlixel**, **OpenFL**, **Lime**, **Haxe**, **hxcpp** and **Polymod** by their authors
-- **FFmpeg** (LGPL), see `THIRD_PARTY_NOTICES.md`
-- **OpenOrbis** PS4 toolchain and the PS4 homebrew community
+- **[PS4GL_GNM](https://github.com/markabrazuk336-maker/PS4GL_GNM)** for the GNM graphics layer
+- **FFmpeg** (LGPL), see [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md)
+- The **[OpenOrbis](https://github.com/OpenOrbis)** team and the PS4 homebrew community
+- Everyone who tested builds and sent logs
 - Port, Orbis backend and tools: **KSOFCC** (Roberix Studios)
 
 ## License
 
-The Friday Night Funkin' source code is licensed under the Apache License 2.0; the changes made to it here are
-under the same license. Each library in `third_party` keeps its own license. The Friday Night Funkin' assets are
-proprietary and are not covered by any license in this repository.
+The Friday Night Funkin' source code is licensed under the Apache License 2.0, and the changes made to it here are
+under the same license (see [LICENSE.md](LICENSE.md)). Each library in `third_party` keeps its own license.
+The Friday Night Funkin' assets are proprietary and are not covered by any license in this repository.
