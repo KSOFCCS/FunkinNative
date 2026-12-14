@@ -58,7 +58,7 @@ static unsigned int funkinNativeButtons()
 	return data[0];
 }
 ")
-// Mod list and load order. KSOFCC from Roberix Studios
+// Mod list and load order.
 class NativeMods
 {
 	public static inline var FILE:String = "/data/FridayNative/native_mods.txt";
