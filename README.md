@@ -47,6 +47,9 @@ libraries, the game renders through an OpenGL ES layer on top of the PS4's GNM g
 built with the [OpenOrbis](https://github.com/OpenOrbis/OpenOrbis-PS4-Toolchain) toolchain. The game code is the
 official 0.8.7 source with a small set of changes for the console.
 
+A very small number of specific elements, such as shaders, were written with the help of Claude-based tools.
+Everything else—testing on actual hardware, design decisions, debugging, and the code that was modified or created was carried out entirely by me.
+
 ## Features
 
 ### Gameplay
