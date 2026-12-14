@@ -8,7 +8,7 @@ import openfl.events.Event;
 import openfl.geom.Rectangle;
 import sys.FileSystem;
 
-// First-run screen when the game data is missing. KSOFCC from Roberix Studios
+// First-run screen when the game data is missing.
 class MissingAssetsScreen
 {
   static final REQUIRED:Array<String> = [
