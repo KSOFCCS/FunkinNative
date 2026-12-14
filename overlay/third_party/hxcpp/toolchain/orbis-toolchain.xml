@@ -1,0 +1,102 @@
+<xml>
+
+<set name="HXCPP_CPP11" value="1" unless="HXCPP_NO_CPP11" />
+<set name="NO_PRECOMPILED_HEADERS" value="1" />
+
+<set name="OO_PS4_TOOLCHAIN" value="S:/OpenOrbis/PS4Toolchain" unless="OO_PS4_TOOLCHAIN" />
+<set name="LLVM_BIN" value="S:/LLVM/bin" unless="LLVM_BIN" />
+
+<section unless="HXCPP_COMPILER_PREFIX">
+  <set name="HXCPP_COMPILER_PREFIX" value="${LLVM_BIN}/" />
+</section>
+
+<include name="toolchain/gcc-toolchain.xml"/>
+
+<compiler id="orbis" exe="clang++" if="orbis">
+  <exe name="${LLVM_BIN}/clang++.exe" />
+  <flag value="-c"/>
+  <flag value="--target=x86_64-pc-freebsd12-elf"/>
+  <flag value="-fPIC"/>
+  <flag value="-funwind-tables"/>
+  <flag value="-D_GNU_SOURCE"/>
+  <flag value="-DHX_ORBIS"/>
+  <flag value="-DHXCPP_ORBIS"/>
+  <flag value="-DHXCPP_CPP11"/>
+  <flag value="-DHXCPP_M64"/>
+  <flag value="-DSTATIC_LINK"/><!-- orbis:static-prims -->
+  <flag value="-DMBEDTLS_NO_PLATFORM_ENTROPY"/>
+  <cppflag value="-Wno-parentheses-equality"/>
+  <!-- orbis:mbedtls -->
+  <flag value="-isysroot"/>
+  <flag value="${OO_PS4_TOOLCHAIN}"/>
+  <flag value="-isystem"/>
+  <flag value="${OO_PS4_TOOLCHAIN}/include"/>
+  <flag value="-isystem"/>
+  <flag value="${OO_PS4_TOOLCHAIN}/include/c++/v1"/>
+  <cppflag value="-std=gnu++17" unless="HXCPP_CPP20"/>
+  <cppflag value="-std=gnu++20" if="HXCPP_CPP20"/>
+  <cppflag value="-Wno-invalid-offsetof"/>
+  <!-- orbis:cpp20 -->
+  <cppflag value="-include"/>
+  <cppflag value="stdlib.h"/>
+  <cppflag value="-Wno-return-type-c-linkage"/>
+  <!-- orbis:cxx-compat -->
+  <flag value="-march=btver2"/>
+  <flag value="-O2" unless="debug"/>
+  <flag value="-g" if="debug"/>
+  <include name="toolchain/common-defines.xml" />
+  <flag value="-I${HXCPP}/include"/>
+  <objdir value="obj/orbis${OBJEXT}/"/>
+  <outflag value="-o"/>
+  <ext value=".o"/>
+</compiler>
+
+<linker id="static_link" exe="llvm-ar" if="orbis">
+  <exe name="${LLVM_BIN}/llvm-ar.exe"/>
+  <fromfile value=""/>
+  <outflag value="rcs "/>
+  <ext value=".a"/>
+  <recreate value="1"/>
+</linker>
+
+<linker id="exe" exe="ld.lld" if="orbis">
+  <exe name="${LLVM_BIN}/ld.lld.exe"/>
+  <flag value="-m"/>
+  <flag value="elf_x86_64"/>
+  <flag value="-pie"/>
+  <flag value="-z"/>
+  <flag value="nodynamic-undefined-weak"/>
+  <flag value="--script"/>
+  <flag value="${OO_PS4_TOOLCHAIN}/link.x"/>
+  <flag value="--eh-frame-hdr"/>
+  <flag value="--gc-sections"/>
+  <flag value="--error-limit=0"/>
+  <flag value="-L${OO_PS4_TOOLCHAIN}/lib"/>
+  <flag value="${OO_PS4_TOOLCHAIN}/lib/crt1.o"/>
+  <lib name="-lc"/>
+  <lib name="-lkernel"/>
+  <lib name="-lc++"/>
+  <lib name="-lSceSystemService"/>
+  <lib name="-lSceSysmodule"/>
+  <lib name="-lScePigletv2VSH" unless="orbis_gnm"/>
+  <lib name="-lSceGnmDriver" if="orbis_gnm"/>
+  <lib name="-lSceSysmodule" if="orbis_gnm"/>
+  <!-- orbis:gnm -->
+  <lib name="-lScePad"/>
+  <lib name="-lSceVideoOut"/><!-- orbis:videoout-lib -->
+  <lib name="S:/KSOFCC/FridayNative/third_party/ffmpeg/ps4/lib/libavformat.a"/>
+  <lib name="S:/KSOFCC/FridayNative/third_party/ffmpeg/ps4/lib/libavcodec.a"/>
+  <lib name="S:/KSOFCC/FridayNative/third_party/ffmpeg/ps4/lib/libswresample.a"/>
+  <lib name="S:/KSOFCC/FridayNative/third_party/ffmpeg/ps4/lib/libavutil.a"/><!-- orbis:ffmpeg-libs -->
+  <lib name="-lSceAudioOut"/><!-- orbis:audioout-lib -->
+  <lib name="-lSceAvPlayer"/><!-- orbis:avplayer-lib -->
+  <lib name="-lSceUserService"/>
+  <!-- orbis:input-libs -->
+  <ext value=".elf"/>
+  <outflag value="-o "/>
+</linker>
+
+<linker id="static_link"><!-- orbis:ar-rsp -->
+  <fromfile value="@" />
+</linker>
+</xml>

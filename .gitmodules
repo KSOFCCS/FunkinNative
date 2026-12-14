@@ -1,0 +1,36 @@
+[submodule "third_party/funkin"]
+	path = third_party/funkin
+	url = https://github.com/FunkinCrew/Funkin.git
+	ignore = all
+[submodule "third_party/glm"]
+	path = third_party/glm
+	url = https://github.com/g-truc/glm.git
+	ignore = all
+[submodule "third_party/graphics/OrbisGL"]
+	path = third_party/graphics/OrbisGL
+	url = https://github.com/marcussacana/OrbisGL.git
+	ignore = all
+[submodule "third_party/graphics/PS4GL_GNM"]
+	path = third_party/graphics/PS4GL_GNM
+	url = https://github.com/markabrazuk336-maker/PS4GL_GNM.git
+	ignore = all
+[submodule "third_party/graphics/orbisGlPerf"]
+	path = third_party/graphics/orbisGlPerf
+	url = https://github.com/orbisdev/orbisGlPerf.git
+	ignore = all
+[submodule "third_party/hxcpp"]
+	path = third_party/hxcpp
+	url = https://github.com/FunkinCrew/hxcpp
+	ignore = all
+[submodule "third_party/stb"]
+	path = third_party/stb
+	url = https://github.com/nothings/stb.git
+	ignore = all
+[submodule "third_party/lime"]
+	path = third_party/lime
+	url = https://github.com/FunkinCrew/lime.git
+	ignore = all
+[submodule "third_party/openfl"]
+	path = third_party/openfl
+	url = https://github.com/FunkinCrew/openfl.git
+	ignore = all

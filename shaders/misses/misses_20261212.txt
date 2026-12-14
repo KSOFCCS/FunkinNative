@@ -1,0 +1,159 @@
+=== fragment 28782f4b794abcf74c2def2258e0ddc676cbe8876a3aac7e8288a17e3cce87b7 1784
+#version 150
+      #extension GL_OES_standard_derivatives : enable
+
+				#ifdef GL_ES
+				#ifdef GL_FRAGMENT_PRECISION_HIGH
+					precision highp float;
+				#else
+					precision mediump float;
+				#endif
+				#endif
+				
+       varying float openfl_Alphav;
+		varying vec4 openfl_ColorMultiplierv;
+		varying vec4 openfl_ColorOffsetv;
+		varying vec2 openfl_TextureCoordv;
+
+		uniform bool openfl_HasColorTransform;
+		uniform vec2 openfl_TextureSize;
+		uniform sampler2D bitmap;
+
+		uniform bool hasTransform;  // TODO: Is this still needed? Apparently, yes!
+		uniform bool hasColorTransform;
+		uniform bool premultiplyAlpha;
+		vec4 flixel_texture2D(sampler2D bitmap, vec2 coord)
+		{
+			vec4 color = texture2D(bitmap, coord);
+
+			if (premultiplyAlpha)
+				color.rgb *= color.a;
+
+			if (!(hasTransform || openfl_HasColorTransform))
+				return color;
+
+			if (color.a == 0.0)
+				return vec4(0.0, 0.0, 0.0, 0.0);
+
+			if (openfl_HasColorTransform || hasColorTransform)
+			{
+				color = vec4 (color.rgb / color.a, color.a);
+				vec4 mult = vec4 (openfl_ColorMultiplierv.rgb, 1.0);
+				color = clamp (openfl_ColorOffsetv + (color * mult), 0.0, 1.0);
+
+				if (color.a == 0.0)
+					return vec4 (0.0, 0.0, 0.0, 0.0);
+
+				return vec4 (color.rgb * color.a * openfl_Alphav, color.a * openfl_Alphav);
+			}
+
+			return color * openfl_Alphav;
+		}
+	
+
+
+        // Value from (0, 1)
+        uniform float fadeAmt;
+
+        // fade the image to blue as it fades to black
+
+        void main()
+        {
+          vec4 tex = flixel_texture2D(bitmap, openfl_TextureCoordv);
+
+          vec4 finalColor = mix(vec4(vec4(0.0, 0.0, tex.b, tex.a) * fadeAmt), vec4(tex * fadeAmt), fadeAmt);
+
+          // Output to screen
+          gl_FragColor = finalColor;
+        }
+
+    
+=== end
+=== fragment ea1a4a11995b4724433264b8715cb92ce491b00c550dcaf5c64bfd4ac89ca501 601
+#version 150
+      #extension GL_OES_standard_derivatives : enable
+
+				#ifdef GL_ES
+				#ifdef GL_FRAGMENT_PRECISION_HIGH
+					precision highp float;
+				#else
+					precision mediump float;
+				#endif
+				#endif
+				varying vec2 openfl_TextureCoordv;
+
+		uniform sampler2D openfl_Texture;
+		uniform vec2 openfl_TextureSize;
+
+		uniform sampler2D sourceBitmap;
+		varying vec4 textureCoords;
+
+		void main(void) {
+			vec4 src = texture2D(sourceBitmap, textureCoords.xy);
+			vec4 glow = texture2D(openfl_Texture, textureCoords.zw);
+
+			gl_FragColor = src + glow * (1.0 - src.a);
+		}
+	
+=== end
+=== fragment b8c681670d54844df4d2de6fd1b6b538dc3a91f9fb2e84e5b97953258298ba00 1553
+#version 150
+      #extension GL_OES_standard_derivatives : enable
+
+				#ifdef GL_ES
+				#ifdef GL_FRAGMENT_PRECISION_HIGH
+					precision highp float;
+				#else
+					precision mediump float;
+				#endif
+				#endif
+				varying float openfl_Alphav;
+		varying vec4 openfl_ColorMultiplierv;
+		varying vec4 openfl_ColorOffsetv;
+		varying vec2 openfl_TextureCoordv;
+
+		uniform bool openfl_HasColorTransform;
+		uniform vec2 openfl_TextureSize;
+		uniform sampler2D bitmap;
+
+		uniform bool hasTransform;  // TODO: Is this still needed? Apparently, yes!
+		uniform bool hasColorTransform;
+		uniform bool premultiplyAlpha;
+		vec4 flixel_texture2D(sampler2D bitmap, vec2 coord)
+		{
+			vec4 color = texture2D(bitmap, coord);
+
+			if (premultiplyAlpha)
+				color.rgb *= color.a;
+
+			if (!(hasTransform || openfl_HasColorTransform))
+				return color;
+
+			if (color.a == 0.0)
+				return vec4(0.0, 0.0, 0.0, 0.0);
+
+			if (openfl_HasColorTransform || hasColorTransform)
+			{
+				color = vec4 (color.rgb / color.a, color.a);
+				vec4 mult = vec4 (openfl_ColorMultiplierv.rgb, 1.0);
+				color = clamp (openfl_ColorOffsetv + (color * mult), 0.0, 1.0);
+
+				if (color.a == 0.0)
+					return vec4 (0.0, 0.0, 0.0, 0.0);
+
+				return vec4 (color.rgb * color.a * openfl_Alphav, color.a * openfl_Alphav);
+			}
+
+			return color * openfl_Alphav;
+		}
+	
+
+uniform vec2 uBlocksize;
+
+void main()
+{
+	vec2 blocks = openfl_TextureSize / uBlocksize;
+	gl_FragColor = flixel_texture2D(bitmap, floor(openfl_TextureCoordv * blocks) / blocks);
+}
+
+=== end

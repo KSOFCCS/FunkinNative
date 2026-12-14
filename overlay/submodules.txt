@@ -1,0 +1,9 @@
+﻿third_party/funkin|https://github.com/FunkinCrew/Funkin.git|94ee0f2a9386d80e445be39ee2ed4b4a630cfbac
+third_party/glm|https://github.com/g-truc/glm.git|6f14f4792a0cde5d0cf2c910506724d61cb95834
+third_party/graphics/OrbisGL|https://github.com/marcussacana/OrbisGL.git|3f871971ffdc4c32d9b6739269d780f62830ce44
+third_party/graphics/PS4GL_GNM|https://github.com/markabrazuk336-maker/PS4GL_GNM.git|be0f97ada5ecbebdd9718f7d458168e703c19799
+third_party/graphics/orbisGlPerf|https://github.com/orbisdev/orbisGlPerf.git|f369cfed3b5db99486357668ec47498eb4824c07
+third_party/hxcpp|https://github.com/FunkinCrew/hxcpp|5a8ec5531c2b4b2e584eb0a094ee0aaa8490b033
+third_party/lime|https://github.com/FunkinCrew/lime.git|268dacfb2609766e14bef9ea5b669e91501852d2
+third_party/openfl|https://github.com/FunkinCrew/openfl.git|74a51908a116d6df74be1083e219abb9fa057636
+third_party/stb|https://github.com/nothings/stb.git|6b5799bae8a1fe3792691ef4b72ae26434c3e799

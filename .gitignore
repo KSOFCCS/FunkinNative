@@ -1,0 +1,66 @@
+# Funkin' Native - files that must never be committed
+
+# build output, packages, staged data
+/build/
+*.pkg
+*.oelf
+*.elf
+*.o
+*.a
+*.lzi
+*.ps4.mp4
+shader_cache.bin
+
+# game assets (The Funkin' Crew): fetched by the user, never committed
+third_party/funkin/assets/
+third_party/funkin/art/
+/data/
+/data_FridayNative/
+/mods/
+.cache/
+
+# Sony devkit / SDK files: never redistributed
+assets/sce_module/*Piglet*
+assets/sce_module/*Shacc*
+assets/sce_module/*VSH*
+**/*Piglet*.sprx
+**/*Shacc*.sprx
+
+# console logs and local settings
+*.log
+game_log.txt
+crash.log
+logs/
+gpu_config.txt
+input_config.txt
+native_settings.txt
+native_mods.txt
+!scripts/release/datakit/gpu_config.txt
+
+# tools and secrets
+tools/ffmpeg/
+.env
+*.pem
+*.key
+.vscode/
+.idea/
+Thumbs.db
+desktop.ini
+
+/third_party/graphics/openorbis-piglet/
+/third_party/_old/
+/tools/ffmpeg.zip
+/scripts/tools/*piglet*
+/tests/*piglet*
+
+/third_party/ffmpeg/
+
+/third_party/ffmpeg/
+
+/scripts/release/
+
+/tests/*
+!/tests/lime/
+/tests/lime/*
+!/tests/lime/CrashLog.hx
+/scripts/tools/build_shader_cache.ps1

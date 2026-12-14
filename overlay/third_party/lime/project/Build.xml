@@ -1,0 +1,469 @@
+<xml>
+
+
+	<compiler exe="g++" if="apple">
+
+		<cppflag value="-x" />
+		<cppflag value="objective-c++" />
+
+	</compiler>
+
+	<set name="HXCPP_NO_SEGV_HANDLING" value="1" if="isMsvc" />
+	<set name="HXCPP_CPP20" value="1" />
+
+	<include name="${HXCPP}/build-tool/BuildCommon.xml" />
+
+	<set name="HXCPP_IOS_MIN_VERSION" value="16.0" if="iphone" />
+	<setenv name="MACOSX_DEPLOYMENT_TARGET" value="11" if="mac" />
+
+	<set name="LIME_CAIRO" value="1" />
+	<set name="LIME_EFSW" value="1" if="windows || mac || linux" />
+	<set name="LIME_FREETYPE" value="1" />
+	<set name="LIME_HARFBUZZ" value="1" />
+	<set name="LIME_LZMA" value="1" />
+	<set name="LIME_OGG" value="1" />
+	<set name="LIME_OPUS" value="1" />
+	<set name="LIME_DR_LIBS" value="1" />
+	<set name="LIME_OPENAL" value="1" if="windows || linux || mac || android || iphone || orbis" /><!-- orbis:openal -->
+	<set name="LIME_OPENGL" value="1" />
+	<set name="LIME_GLAD" value="1" if="LIME_OPENGL" unless="iphone" />
+	<set name="LIME_PIXMAN" value="1" />
+	<set name="LIME_SDL" value="1" unless="orbis" /><!-- orbis:sdl -->
+	<set name="LIME_SDL_IMAGE" value="1" if="LIME_SDL" />
+	<set name="LIME_ZLIB" value="1" />
+
+	<set name="OUTPUT_DIR" value="../ndll" unless="OUTPUT_DIR" />
+	<set name="DEBUGEXTRA" value="-debug" if="fulldebug" />
+	<set name="LIBSUFFIX" value="${HX_TARGET_SUFFIX}" if="HX_TARGET_SUFFIX" />
+	<set name="LIBSUFFIX" value="${LIBEXTRA}" unless="LIBSUFFIX" />
+	<set name="NATIVE_TOOLKIT_PATH" value="lib" unless="NATIVE_TOOLKIT_PATH" />
+
+	<files id="lime">
+
+		<compilerflag value="-Iinclude" />
+
+		<section if="apple">
+
+			<compilerflag value="-fobjc-arc" />
+
+		</section>
+
+		<file name="src/ExternalInterface.cpp" />
+		<section if="orbis"><!-- orbis:backend -->
+			<compilerflag value="-DLIME_ORBIS" />
+			<file name="src/backend/orbis/OrbisApplication.cpp" />
+			<file name="src/backend/orbis/OrbisAudio.cpp" />
+			<file name="src/backend/orbis/OrbisAudioExt.c" /><!-- orbis:audio -->
+			<file name="src/backend/orbis/OrbisVideo.cpp" />
+			<file name="src/backend/orbis/OrbisVideoSoft.cpp" />
+			<compilerflag value="-IS:/KSOFCC/FridayNative/third_party/ffmpeg/ps4/include" /><!-- orbis:ffmpeg --><!-- orbis:video -->
+			<file name="src/backend/orbis/OrbisGpu.cpp" />
+			<file name="src/backend/orbis/OrbisImage.cpp" />
+			<file name="src/backend/orbis/OrbisInput.cpp" />
+			<file name="src/backend/orbis/OrbisPlatform.cpp" />
+			<file name="src/backend/orbis/OrbisShaders.cpp" /><!-- orbis:shaders -->
+			<file name="src/backend/orbis/OrbisWindow.cpp" />
+			<section if="orbis_gnm"><!-- orbis:gnm -->
+				<compilerflag value="-DLIME_ORBIS_GNM" />
+				<compilerflag value="-IS:/KSOFCC/FridayNative/third_party/graphics/PS4GL_GNM/include" />
+				<file name="src/backend/orbis/OrbisGlStubs.cpp" />
+			</section>
+		</section>
+
+		<section if="LIME_CAIRO">
+
+			<compilerflag value="-I${NATIVE_TOOLKIT_PATH}/custom/cairo/src" />
+
+			<section>
+				<compilerflag value="-I${NATIVE_TOOLKIT_PATH}/custom/cairo/configs/default" unless="windows || mac || linux" />
+				<compilerflag value="-I${NATIVE_TOOLKIT_PATH}/custom/cairo/configs/linux" if="linux" />
+				<compilerflag value="-I${NATIVE_TOOLKIT_PATH}/custom/cairo/configs/windows" if="windows" />
+				<compilerflag value="-I${NATIVE_TOOLKIT_PATH}/custom/cairo/configs/mac" if="mac" />
+			</section>
+
+			<compilerflag value="-I${NATIVE_TOOLKIT_PATH}/cairo/src" />
+			<compilerflag value="-DLIME_CAIRO" />
+			<compilerflag value="-DHAVE_CONFIG_H" />
+			<compilerflag value="-DCAIRO_WIN32_STATIC_BUILD" if="windows" />
+			<compilerflag value="-DCAIRO_HAS_FT_FONT" />
+
+			<file name="src/bindings/cairo/CairoBindings.cpp" />
+
+		</section>
+
+		<section if="LIME_EFSW">
+
+			<compilerflag value="-I${NATIVE_TOOLKIT_PATH}/efsw/include" />
+			<compilerflag value="-DLIME_EFSW" />
+
+			<file name="src/system/FileWatcher.cpp" />
+
+		</section>
+
+		<section if="LIME_FREETYPE">
+
+			<compilerflag value="-I${NATIVE_TOOLKIT_PATH}/freetype/include" />
+			<compilerflag value="-DLIME_FREETYPE" />
+
+			<file name="src/text/Font.cpp" />
+
+			<section if="LIME_HARFBUZZ">
+
+				<compilerflag value="-I${NATIVE_TOOLKIT_PATH}/harfbuzz/src" />
+				<compilerflag value="-DLIME_HARFBUZZ" />
+
+				<file name="src/bindings/harfbuzz/HarfbuzzBindings.cpp" />
+
+			</section>
+
+		</section>
+
+		<section if="LIME_LZMA">
+
+			<compilerflag value="-I${NATIVE_TOOLKIT_PATH}/lzma/src" />
+			<compilerflag value="-DLIME_LZMA" />
+
+			<file name="src/utils/compress/LZMA.cpp" />
+
+		</section>
+
+		<section if="LIME_OGG">
+
+			<compilerflag value="-I${NATIVE_TOOLKIT_PATH}/custom/ogg/include" />
+			<compilerflag value="-I${NATIVE_TOOLKIT_PATH}/ogg/include" />
+			<compilerflag value="-I${NATIVE_TOOLKIT_PATH}/vorbis/include" />
+			<compilerflag value="-DLIME_OGG" />
+
+			<file name="src/media/decoders/OggDecoder.cpp" />
+
+		</section>
+
+		<section if="LIME_OPUS">
+
+			<compilerflag value="-I${NATIVE_TOOLKIT_PATH}/opus/include" />
+			<compilerflag value="-I${NATIVE_TOOLKIT_PATH}/custom/opusfile/include" />
+			<compilerflag value="-I${NATIVE_TOOLKIT_PATH}/opusfile/include" />
+			<compilerflag value="-DLIME_OPUS" />
+
+			<file name="src/media/decoders/OpusDecoder.cpp" />
+
+		</section>
+
+		<section if="LIME_DR_LIBS">
+
+			<compilerflag value="-I${NATIVE_TOOLKIT_PATH}/dr_libs" />
+			<compilerflag value="-DLIME_DR_LIBS" />
+
+			<file name="src/media/decoders/FlacDecoder.cpp" />
+			<file name="src/media/decoders/MP3Decoder.cpp" />
+			<file name="src/media/decoders/WavDecoder.cpp" />
+
+		</section>
+
+		<section if="LIME_OPENAL">
+
+			<compilerflag value="-I${NATIVE_TOOLKIT_PATH}/openal/include" />
+			<compilerflag value="-DLIME_OPENAL" />
+			<compilerflag value="-DAL_LIBTYPE_STATIC" />
+			<compilerflag value="-DAL_ALEXT_PROTOTYPES" />
+
+			<file name="src/bindings/openal/OpenALBindings.cpp" />
+
+		</section>
+
+		<section if="LIME_OPENGL">
+
+			<section if="LIME_GLAD">
+
+				<compilerflag value="-I${NATIVE_TOOLKIT_PATH}/glad/include" />
+				<compilerflag value="-DLIME_GLAD" />
+
+			</section>
+
+			<compilerflag value="-DLIME_OPENGL_GL" if="windows || mac || linux" />
+			<compilerflag value="-DLIME_OPENGL_GLES2" if="android || iphone || orbis" /><!-- orbis:gles2 -->
+			<compilerflag value="-DLIME_OPENGL" />
+
+			<file name="src/bindings/opengl/OpenGLBindings.cpp" />
+
+		</section>
+
+		<section if="LIME_SDL">
+
+			<compilerflag value="-I${NATIVE_TOOLKIT_PATH}/sdl/include" />
+			<compilerflag value="-DLIME_SDL" />
+			<compilerflag value="-DSDL_DISABLE_ALLOCA" />
+            <compilerflag value="-DSDL_USE_BUILTIN_OPENGL_DEFINITIONS" />
+            <compilerflag value="-DGLES_SILENCE_DEPRECATION" if="iphone" />
+
+			<file name="src/backend/sdl/SDLApplication.cpp" />
+			<file name="src/backend/sdl/SDLWindow.cpp" />
+
+		</section>
+
+		<section if="LIME_SDL_IMAGE">
+
+			<compilerflag value="-I${NATIVE_TOOLKIT_PATH}/sdl_image/include" />
+			<compilerflag value="-DLIME_SDL_IMAGE" />
+
+			<file name="src/graphics/format/BMP.cpp" />
+			<file name="src/graphics/format/JPEG.cpp" />
+			<file name="src/graphics/format/PNG.cpp" />
+			<file name="src/graphics/format/SVG.cpp" />
+
+		</section>
+
+		<section if="LIME_ZLIB">
+
+			<compilerflag value="-I${NATIVE_TOOLKIT_PATH}/zlib" />
+			<compilerflag value="-DLIME_ZLIB" />
+
+			<file name="src/utils/compress/Zlib.cpp" />
+
+		</section>
+
+		<compilerflag value="-Wno-conversion-null" if="mingw" />
+
+		<section>
+
+			<file name="src/events/ApplicationEvent.cpp" />
+			<file name="src/events/ClipboardEvent.cpp" />
+			<file name="src/events/DropEvent.cpp" />
+			<file name="src/events/GamepadEvent.cpp" />
+			<file name="src/events/JoystickEvent.cpp" />
+			<file name="src/events/KeyEvent.cpp" />
+			<file name="src/events/MouseEvent.cpp" />
+			<file name="src/events/OrientationEvent.cpp" />
+			<file name="src/events/RenderEvent.cpp" />
+			<file name="src/events/SensorEvent.cpp" />
+			<file name="src/events/TextEvent.cpp" />
+			<file name="src/events/TouchEvent.cpp" />
+			<file name="src/events/WindowEvent.cpp" />
+			<file name="src/events/GestureEvent.cpp" />
+
+		</section>
+
+		<file name="src/graphics/Image.cpp" />
+		<file name="src/graphics/ImageBuffer.cpp" />
+		<file name="src/graphics/utils/ImageDataUtil.cpp" />
+		<file name="src/math/ColorMatrix.cpp" />
+		<file name="src/math/Matrix3.cpp" />
+		<file name="src/math/Rectangle.cpp" />
+		<file name="src/math/Vector2.cpp" />
+		<file name="src/system/CFFIPointer.cpp" />
+		<file name="src/system/Clipboard.cpp" unless="orbis" /><!-- orbis:skip:src/system/Clipboard.cpp -->
+		<file name="src/system/DisplayMode.cpp" />
+		<file name="src/system/JNI.cpp" if="android" />
+		<file name="src/system/Locale.cpp" unless="apple" />
+		<file name="src/system/Locale.mm" if="apple" />
+		<file name="src/system/Mutex.cpp" unless="orbis" /><!-- orbis:skip:src/system/Mutex.cpp -->
+		<file name="src/system/System.cpp" unless="orbis" /><!-- orbis:skip:src/system/System.cpp -->
+		<file name="src/system/ValuePointer.cpp" />
+		<file name="src/ui/Cursor.cpp" unless="orbis" /><!-- orbis:skip:src/ui/Cursor.cpp -->
+		<file name="src/ui/FileDialog.cpp" unless="orbis" /><!-- orbis:skip:src/ui/FileDialog.cpp -->
+		<file name="src/ui/Gamepad.cpp" unless="orbis" /><!-- orbis:skip:src/ui/Gamepad.cpp -->
+		<file name="src/ui/Haptic.mm" if="iphone" />
+		<file name="src/ui/Joystick.cpp" unless="orbis" /><!-- orbis:skip:src/ui/Joystick.cpp -->
+		<file name="src/ui/KeyCode.cpp" unless="orbis" /><!-- orbis:skip:src/ui/KeyCode.cpp -->
+		<file name="src/ui/Touch.cpp" unless="orbis" /><!-- orbis:skip:src/ui/Touch.cpp -->
+		<file name="src/ui/Gesture.mm" if="mac" />
+		<file name="src/utils/ArrayBufferView.cpp" />
+		<file name="src/utils/Bytes.cpp" />
+		<file name="src/utils/File.cpp" unless="orbis" /><!-- orbis:skip:src/utils/File.cpp -->
+
+	</files>
+
+	<files id="android-cpufeatures">
+
+		<compilerflag value="-I${ANDROID_NDK_ROOT}/sources/android/cpufeatures" if="android" />
+
+		<file name="${ANDROID_NDK_ROOT}/sources/android/cpufeatures/cpu-features.c" />
+
+	</files>
+
+	<!-- Run setup now so the submodule projects can determine whether clang or GCC will be used. -->
+	<!-- TODO: if https://github.com/HaxeFoundation/hxcpp/issues/930 ever gets resolved, use that instead. -->
+	<setup name="androidNdk" if="android" />
+
+	<include name="lib/cairo-files.xml" />
+	<include name="lib/efsw-files.xml" />
+	<include name="lib/freetype-files.xml" />
+	<include name="lib/harfbuzz-files.xml" />
+	<include name="lib/glad-files.xml" />
+	<include name="lib/lzma-files.xml" />
+	<include name="lib/vorbis-files.xml" />
+	<include name="lib/ogg-files.xml" />
+	<include name="lib/opusfile-files.xml" />
+	<include name="lib/opus-files.xml" />
+	<include name="lib/dr_libs-files.xml" />
+	<include name="lib/openal-files.xml" />
+	<include name="lib/pixman-files.xml" />
+	<include name="lib/sdl-files.xml" />
+	<include name="lib/sdl_image-files.xml" />
+	<include name="lib/zlib-files.xml" />
+
+
+	<files id="orbis-ps4gl" dir="S:/KSOFCC/FridayNative/third_party/graphics/PS4GL_GNM"><!-- orbis:gnm: PS4GL_GNM driver (MIT) -->
+		<compilerflag value="-std=c++17" />
+		<compilerflag value="-IS:/KSOFCC/FridayNative/third_party/graphics/PS4GL_GNM/include" />
+		<compilerflag value="-IS:/KSOFCC/FridayNative/third_party/graphics/PS4GL_GNM/src" />
+		<file name="src/ps4gl.cpp" />
+	</files>
+
+	<files id="orbis-ps4gl-heap" dir="S:/KSOFCC/FridayNative/third_party/graphics/PS4GL_GNM"><!-- orbis:gnm-heap: malloc from direct memory (PS4GL_GNM, MIT) -->
+		<compilerflag value="-IS:/KSOFCC/FridayNative/third_party/graphics/PS4GL_GNM/include" />
+		<compilerflag value="-IS:/KSOFCC/FridayNative/third_party/graphics/PS4GL_GNM/src" />
+		<file name="src/ps4gl_heap.c" />
+	</files>
+
+	<target id="lime" output="${LIBPREFIX}lime${DEBUGEXTRA}${LIBSUFFIX}" tool="linker" toolid="${STD_MODULE_LINK}">
+
+		<outdir name="${OUTPUT_DIR}/${BINDIR}" />
+
+		<files id="lime" />
+		<files id="orbis-ps4gl" if="orbis_gnm" /><!-- orbis:gnm -->
+		<files id="orbis-ps4gl-heap" if="orbis_gnm" /><!-- orbis:gnm-heap -->
+
+		<files id="android-cpufeatures" if="android" />
+
+		<files id="native-toolkit-cairo" if="LIME_CAIRO" />
+		<files id="native-toolkit-efsw" if="LIME_EFSW" />
+		<files id="native-toolkit-freetype" if="LIME_FREETYPE" />
+		<files id="native-toolkit-harfbuzz" if="LIME_HARFBUZZ" />
+		<files id="native-toolkit-lzma" if="LIME_LZMA" />
+		<files id="native-toolkit-vorbis" if="LIME_OGG" />
+		<files id="native-toolkit-ogg" if="LIME_OGG" />
+		<files id="native-toolkit-opusfile" if="LIME_OPUS" />
+		<files id="native-toolkit-opus" if="LIME_OPUS" />
+		<files id="native-toolkit-dr_libs" if="LIME_DR_LIBS" />
+		<files id="native-toolkit-openal" if="LIME_OPENAL" unless="orbis" /><!-- orbis:no-openal-soft -->
+		<files id="native-toolkit-pixman" if="LIME_PIXMAN" />
+		<files id="native-toolkit-sdl" if="LIME_SDL" />
+		<files id="native-toolkit-sdl_image" if="LIME_SDL_IMAGE" />
+		<files id="native-toolkit-glad" if="LIME_GLAD" />
+		<files id="native-toolkit-webm" if="LIME_WEBM" />
+		<files id="native-toolkit-zlib" if="LIME_ZLIB" />
+
+		<section unless="static_link">
+
+			<ext value=".so" />
+
+			<ext value=".ndll" if="windows || mac || linux" />
+
+			<section if="windows">
+
+				<section unless="mingw">
+
+					<lib name="advapi32.lib" />
+					<lib name="avrt.lib" if="LIME_OPENAL" />
+					<lib name="comdlg32.lib" />
+					<lib name="comsuppw.lib" />
+					<lib name="dwrite.lib" />
+					<lib name="gdi32.lib" />
+					<lib name="imm32.lib" />
+					<lib name="kernel32.lib" />
+					<lib name="ole32.lib" />
+					<lib name="oleaut32.lib" />
+					<lib name="opengl32.lib" />
+					<lib name="rpcrt4.lib" />
+					<lib name="setupapi.lib" />
+					<lib name="shell32.lib" />
+					<lib name="user32.lib" />
+					<lib name="usp10.lib" />
+					<lib name="version.lib" />
+					<lib name="wbemuuid.lib" />
+					<lib name="winmm.lib" />
+					<lib name="wldap32.lib" />
+					<lib name="ws2_32.lib" />
+
+				</section>
+
+				<section if="mingw">
+
+					<lib name="-ladvapi32" />
+					<lib name="-lavrt" if="LIME_OPENAL" />
+					<lib name="-lcomdlg32" />
+					<lib name="-ldwrite" />
+					<lib name="-lgdi32" />
+					<lib name="-lhid" />
+					<lib name="-limm32" />
+					<lib name="-lkernel32" />
+					<lib name="-lole32" />
+					<lib name="-loleaut32" />
+					<lib name="-lopengl32" />
+					<lib name="-lrpcrt4" />
+					<lib name="-lsetupapi" />
+					<lib name="-lshell32" />
+					<lib name="-luser32" />
+					<lib name="-lusp10" />
+					<lib name="-luuid" />
+					<lib name="-lversion" />
+					<lib name="-lwbemuuid" />
+					<lib name="-lwinmm" />
+					<lib name="-lwldap32" />
+					<lib name="-lws2_32" />
+
+				</section>
+
+			</section>
+
+			<section if="linux">
+
+				<lib name="-lpthread" />
+				<lib name="-lrt" />
+				<lib name='-ludev' />
+
+			</section>
+
+			<section if="mac">
+
+				<vflag name="-l" value="iconv" />
+				<vflag name="-framework" value="AppKit" />
+				<vflag name="-framework" value="AudioToolbox" />
+				<vflag name="-framework" value="AudioUnit" />
+				<vflag name="-framework" value="AVFoundation" />
+				<vflag name="-framework" value="Carbon" />
+				<vflag name="-framework" value="Cocoa" />
+				<vflag name="-framework" value="CoreAudio" />
+				<vflag name="-framework" value="CoreBluetooth" />
+				<vflag name="-framework" value="CoreHaptics" />
+				<vflag name="-framework" value="CoreMedia" />
+				<vflag name="-framework" value="CoreVideo" />
+				<vflag name="-framework" value="ForceFeedback" />
+				<vflag name="-framework" value="Foundation" />
+				<vflag name="-framework" value="GameController" />
+				<vflag name="-framework" value="IOKit" />
+				<vflag name="-framework" value="OpenGL" />
+				<vflag name="-framework" value="Security" />
+				<vflag name="-framework" value="SystemConfiguration" />
+				<vflag name="-framework" value="UniformTypeIdentifiers" />
+				<vflag name="-framework" value="UserNotifications" />
+
+			</section>
+
+			<section if="android">
+
+				<lib name="-L../ndll/Android" />
+
+				<lib name="-ldl" />
+				<lib name="-llog" />
+				<lib name="-landroid" />
+				<lib name="-lm" />
+				<lib name="-lEGL" />
+				<lib name="-lGLESv2" />
+				<lib name="-lOpenSLES" />
+
+			</section>
+
+		</section>
+
+	</target>
+
+	<target id="default">
+
+		<target id="lime" />
+
+	</target>
+
+
+</xml>
