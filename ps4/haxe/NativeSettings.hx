@@ -3,7 +3,7 @@ package;
 import sys.FileSystem;
 import sys.io.File;
 
-// Settings in native_settings.txt. KSOFCC from Roberix Studios
+// Settings in native_settings.txt.
 class NativeSettings
 {
 	public static inline var FILE:String = "/data/FridayNative/native_settings.txt";
