@@ -7,7 +7,7 @@ import openfl.text.TextField;
 import openfl.text.TextFieldAutoSize;
 import openfl.text.TextFormat;
 
-// Performance panel, top-left. KSOFCC from Roberix Studios
+// Performance panel, top-left.
 class NativeOverlay extends Sprite
 {
 	static inline var TITLE:String = "Funkin' Native";
