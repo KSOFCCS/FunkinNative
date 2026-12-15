@@ -15,7 +15,7 @@ import funkin.graphics.FunkinSprite;
 import funkin.ui.TextMenuList.TextMenuItem;
 import funkin.ui.options.items.CheckboxPreferenceItem;
 
-// Mods page of the options menu. KSOFCC from Roberix Studios
+// Mods page of the options menu.
 class ModsMenu extends Page<OptionsState.OptionsMenuPageName>
 {
   static final MAX_TITLE:Int = 24;
