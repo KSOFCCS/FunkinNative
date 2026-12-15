@@ -25,9 +25,6 @@ import funkin.util.WindowUtil;
 
 using funkin.util.AnsiUtil;
 
-/**
- * The main class which initializes HaxeFlixel and starts the game in its initial state.
- */
 class Main extends Sprite
 {
   var gameWidth:Int = 1280; // Width of the game in pixels (might be less / more in actual pixels depending on your zoom).
@@ -128,9 +125,6 @@ class Main extends Sprite
     setupGame();
   }
 
-  /**
-   * The debug display at the top left.
-   */
   public static var debugDisplay:FunkinDebugDisplay;
 
   function setupGame():Void
